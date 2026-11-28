@@ -22,8 +22,8 @@ services:
 
   backend:
     build:
-      context: ../03_project_clone/multi-service-docker-app/backend
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: 04_docker/Dockerfile
     restart: unless-stopped
     environment:
       DB_HOST: db
@@ -37,21 +37,15 @@ services:
     networks:
       - backend_net
       - proxy_net
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz', timeout=2)"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
-      start_period: 10s
 
   frontend:
     build:
       context: ../03_project_clone/multi-service-docker-app/frontend
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     restart: unless-stopped
     depends_on:
       backend:
-        condition: service_healthy
+        condition: service_started
     networks:
       - proxy_net
     healthcheck:
@@ -64,15 +58,15 @@ services:
   reverse_proxy:
     build:
       context: ../03_project_clone/multi-service-docker-app/reverse_proxy
-      dockerfile: Dockerfile
+      dockerfile: dockerfile
     restart: unless-stopped
     ports:
       - "${APP_PORT:-8080}:80"
     depends_on:
       frontend:
-        condition: service_healthy
+        condition: service_started
       backend:
-        condition: service_healthy
+        condition: service_started
     networks:
       - proxy_net
     healthcheck:

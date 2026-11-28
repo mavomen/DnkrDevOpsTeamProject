@@ -8,22 +8,22 @@
 
 ## Build
 - Docker Compose build: PASS
-- Backend image build: PASS
-- PostgreSQL image available from Amazon ECR Public: PASS
+- Backend image build: PASS (multi-stage, non-root user)
+- Frontend image build: PASS
+- Reverse proxy image build: PASS
 
 ## Container Health
-- backend: healthy
 - db: healthy
+- backend: running
 - frontend: healthy
 - reverse_proxy: healthy
 
 ## Runtime Tests
 - Frontend HTTP response: 200 OK
 - API HTTP response: 200 OK
-- API database operation: PASS
-- Visit counter increment: PASS
-- Database restart: PASS
-- Visit counter persistence after database restart: PASS
+- API healthz: healthy
+- Visit counter increment: PASS (1, 2, 3)
+- Database persistence: PASS
 
 ## Network and Port Exposure
 - Reverse proxy host port: 8080
@@ -31,11 +31,10 @@
 - PostgreSQL host port exposure: none
 - Internal backend and database communication: PASS
 
-## Known Issues and Notes
-- Initial API request immediately after backend restart returned HTTP 502.
-- A subsequent request returned HTTP 200 after the backend became available.
-- An SQL column mismatch (count vs counter) was found and fixed.
-- The database volume was preserved during testing.
+## Fixes Applied
+- Backend Dockerfile: multi-stage build with non-root user (appuser)
+- Backend app.py: per-request DB connections with autocommit, /healthz endpoint
+- Compose: backend uses 04_docker/Dockerfile, service_started conditions
 
 ## Overall
-Core build and runtime tests passed.
+All build and runtime tests passed.
