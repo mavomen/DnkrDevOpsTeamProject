@@ -1,0 +1,20 @@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:bvUHg4V6ine51Ta4ws0hxKFoP3th+E0fWn8FSg1pBe8.
+Please contact your system administrator.
+Add correct host key in /home/mava/.ssh/known_hosts to get rid of this message.
+Offending ECDSA key in /home/mava/.ssh/known_hosts:13
+Password authentication is disabled to avoid man-in-the-middle attacks.
+Keyboard-interactive authentication is disabled to avoid man-in-the-middle attacks.
+UpdateHostkeys is disabled because the host key is not trusted.
+                  Name                                Command                  State                      Ports                
+-------------------------------------------------------------------------------------------------------------------------------
+multi-service-docker-app_backend_1         python app.py                    Up                                                 
+multi-service-docker-app_db_1              docker-entrypoint.sh postgres    Up (healthy)   5432/tcp                            
+multi-service-docker-app_frontend_1        /docker-entrypoint.sh ngin ...   Up (healthy)   80/tcp                              
+multi-service-docker-app_reverse_proxy_1   /docker-entrypoint.sh ngin ...   Up (healthy)   0.0.0.0:8080->80/tcp,:::8080->80/tcp

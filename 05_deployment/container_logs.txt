@@ -1,0 +1,151 @@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:bvUHg4V6ine51Ta4ws0hxKFoP3th+E0fWn8FSg1pBe8.
+Please contact your system administrator.
+Add correct host key in /home/mava/.ssh/known_hosts to get rid of this message.
+Offending ECDSA key in /home/mava/.ssh/known_hosts:13
+Password authentication is disabled to avoid man-in-the-middle attacks.
+Keyboard-interactive authentication is disabled to avoid man-in-the-middle attacks.
+UpdateHostkeys is disabled because the host key is not trusted.
+Attaching to multi-service-docker-app_reverse_proxy_1, multi-service-docker-app_frontend_1, multi-service-docker-app_backend_1, multi-service-docker-app_db_1
+[33mdb_1             |[0m selecting dynamic shared memory implementation ... posix
+[33mdb_1             |[0m selecting default max_connections ... 100
+[33mdb_1             |[0m selecting default shared_buffers ... 128MB
+[33mdb_1             |[0m selecting default time zone ... UTC
+[33mdb_1             |[0m creating configuration files ... ok
+[33mdb_1             |[0m running bootstrap script ... ok
+[33mdb_1             |[0m sh: locale: not found
+[33mdb_1             |[0m 2026-11-29 07:27:57.427 UTC [35] WARNING:  no usable system locales were found
+[33mdb_1             |[0m performing post-bootstrap initialization ... ok
+[33mdb_1             |[0m syncing data to disk ... ok
+[33mdb_1             |[0m 
+[33mdb_1             |[0m 
+[33mdb_1             |[0m Success. You can now start the database server using:
+[33mdb_1             |[0m 
+[33mdb_1             |[0m     pg_ctl -D /var/lib/postgresql/data -l logfile start
+[33mdb_1             |[0m 
+[33mdb_1             |[0m initdb: warning: enabling "trust" authentication for local connections
+[33mdb_1             |[0m initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+[33mdb_1             |[0m waiting for server to start....2026-11-29 07:27:58.292 UTC [41] LOG:  starting PostgreSQL 15.20 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[33mdb_1             |[0m 2026-11-29 07:27:58.293 UTC [41] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+[33mdb_1             |[0m 2026-11-29 07:27:58.308 UTC [44] LOG:  database system was shut down at 2026-11-29 07:27:57 UTC
+[33mdb_1             |[0m 2026-11-29 07:27:58.313 UTC [41] LOG:  database system is ready to accept connections
+[33mdb_1             |[0m  done
+[33mdb_1             |[0m server started
+[33mdb_1             |[0m CREATE DATABASE
+[33mdb_1             |[0m 
+[33mdb_1             |[0m 
+[33mdb_1             |[0m /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-init.sql
+[33mdb_1             |[0m CREATE TABLE
+[33mdb_1             |[0m INSERT 0 1
+[33mdb_1             |[0m 
+[33mdb_1             |[0m 
+[33mdb_1             |[0m waiting for server to shut down...2026-11-29 07:27:58.455 UTC [41] LOG:  received fast shutdown request
+[33mdb_1             |[0m .2026-11-29 07:27:58.456 UTC [41] LOG:  aborting any active transactions
+[33mdb_1             |[0m 2026-11-29 07:27:58.459 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+[33mdb_1             |[0m 2026-11-29 07:27:58.460 UTC [42] LOG:  shutting down
+[33mdb_1             |[0m 2026-11-29 07:27:58.462 UTC [42] LOG:  checkpoint starting: shutdown immediate
+[33mdb_1             |[0m 2026-11-29 07:27:58.622 UTC [42] LOG:  checkpoint complete: wrote 940 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.098 s, sync=0.057 s, total=0.162 s; sync files=304, longest=0.002 s, average=0.001 s; distance=4335 kB, estimate=4335 kB
+[33mdb_1             |[0m 2026-11-29 07:27:58.629 UTC [41] LOG:  database system is shut down
+[33mdb_1             |[0m  done
+[33mdb_1             |[0m server stopped
+[33mdb_1             |[0m 
+[33mdb_1             |[0m PostgreSQL init process complete; ready for start up.
+[33mdb_1             |[0m 
+[33mdb_1             |[0m 2026-11-29 07:27:58.677 UTC [1] LOG:  starting PostgreSQL 15.20 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[33mdb_1             |[0m 2026-11-29 07:27:58.677 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+[33mdb_1             |[0m 2026-11-29 07:27:58.677 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+[33mdb_1             |[0m 2026-11-29 07:27:58.680 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+[33mdb_1             |[0m 2026-11-29 07:27:58.684 UTC [59] LOG:  database system was shut down at 2026-11-29 07:27:58 UTC
+[33mdb_1             |[0m 2026-11-29 07:27:58.689 UTC [1] LOG:  database system is ready to accept connections
+[36mbackend_1        |[0m  * Serving Flask app 'app'
+[36mbackend_1        |[0m  * Debug mode: on
+[36mbackend_1        |[0m [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+[36mbackend_1        |[0m  * Running on all addresses (0.0.0.0)
+[36mbackend_1        |[0m  * Running on http://127.0.0.1:5000
+[36mbackend_1        |[0m  * Running on http://172.19.0.2:5000
+[36mbackend_1        |[0m [33mPress CTRL+C to quit[0m
+[36mbackend_1        |[0m  * Restarting with stat
+[36mbackend_1        |[0m  * Debugger is active!
+[36mbackend_1        |[0m  * Debugger PIN: 166-348-368
+[36mbackend_1        |[0m 172.19.0.4 - - [29/Nov/2026 07:28:55] "GET / HTTP/1.1" 200 -
+[36mbackend_1        |[0m 172.19.0.4 - - [29/Nov/2026 07:28:55] "GET / HTTP/1.1" 200 -
+[36mbackend_1        |[0m 172.19.0.4 - - [29/Nov/2026 07:29:09] "GET / HTTP/1.1" 200 -
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[35mreverse_proxy_1  |[0m 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+[35mreverse_proxy_1  |[0m 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[35mreverse_proxy_1  |[0m /docker-entrypoint.sh: Configuration complete; ready for start up
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: using the "epoll" event method
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: nginx/1.31.10
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: OS: Linux 5.15.0-203-generic
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: start worker processes
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: start worker process 28
+[35mreverse_proxy_1  |[0m 2026/11/29 07:28:03 [notice] 1#1: start worker process 29
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:08 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:18 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:28 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:38 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:48 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 172.19.0.1 - - [29/Nov/2026:07:28:55 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/7.81.0" "-"
+[35mreverse_proxy_1  |[0m 172.19.0.1 - - [29/Nov/2026:07:28:55 +0000] "GET /api/ HTTP/1.1" 200 75 "-" "curl/7.81.0" "-"
+[35mreverse_proxy_1  |[0m 172.19.0.1 - - [29/Nov/2026:07:28:55 +0000] "GET /api/ HTTP/1.1" 200 75 "-" "curl/7.81.0" "-"
+[35mreverse_proxy_1  |[0m 172.19.0.1 - - [29/Nov/2026:07:28:55 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/7.81.0" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:28:58 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:29:08 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 10.0.2.2 - - [29/Nov/2026:07:29:09 +0000] "GET /api/ HTTP/1.1" 200 75 "-" "curl/8.23.0" "-"
+[35mreverse_proxy_1  |[0m 10.0.2.2 - - [29/Nov/2026:07:29:09 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/8.23.0" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:29:18 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:29:28 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[35mreverse_proxy_1  |[0m 127.0.0.1 - - [29/Nov/2026:07:29:38 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[32mfrontend_1       |[0m 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+[32mfrontend_1       |[0m 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[32mfrontend_1       |[0m /docker-entrypoint.sh: Configuration complete; ready for start up
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: using the "epoll" event method
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: nginx/1.31.10
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: OS: Linux 5.15.0-203-generic
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: start worker processes
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: start worker process 31
+[32mfrontend_1       |[0m 2026/11/29 07:28:02 [notice] 1#1: start worker process 32
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:07 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:08 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:17 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:18 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:27 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:28 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:37 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:38 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:47 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:48 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:55 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/7.81.0" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:55 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/7.81.0" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:28:57 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:28:58 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:29:07 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:29:08 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:29:09 +0000] "GET / HTTP/1.1" 200 1346 "-" "curl/8.23.0" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:29:18 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:29:18 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:29:28 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:29:28 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 127.0.0.1 - - [29/Nov/2026:07:29:38 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
+[32mfrontend_1       |[0m 172.19.0.4 - - [29/Nov/2026:07:29:38 +0000] "GET / HTTP/1.1" 200 1346 "-" "Wget" "-"
