@@ -1,0 +1,48 @@
+# Stage 7 — SSL/HTTPS Test Results
+
+## Certificate
+- Path: /etc/nginx/ssl/myapp.local.crt
+- Key path: /etc/nginx/ssl/myapp.local.key
+- Subject: CN = myapp.local
+- SAN: DNS:myapp.local
+- Valid: Nov 29 2026 GMT to Nov 29 2027 GMT (365 days)
+- Self-signed (not from a trusted CA)
+
+## Tests
+
+### Test 1: HTTP to HTTPS redirect
+Command: curl -s -i --max-time 10 http://myapp.local:8081/
+Result: HTTP/1.1 301 Moved Permanently
+Location: https://myapp.local/
+Server: nginx/1.18.0 (Ubuntu)
+
+### Test 2: HTTPS response
+Command: curl -k -s -i --max-time 10 https://myapp.local:8443/
+Result: HTTP/1.1 200 OK
+Server: nginx/1.18.0 (Ubuntu)
+Content: HTML page with "Welcome to the Multi-Service Docker App"
+
+### Test 3: HTTPS API endpoint
+Command: curl -k -s --max-time 10 https://myapp.local:8443/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":6}
+
+### Test 4: Certificate verification
+Command: curl -k -s -v --max-time 10 https://myapp.local:8443/
+Result:
+- SSL connection: TLSv1.3 / TLS_AES_256_GCM_SHA384
+- Subject: CN=myapp.local
+- Issuer: CN=myapp.local (self-signed)
+- Expire date: Nov 29 07:40:51 2027 GMT
+- OpenSSL verify result: 12 (self-signed certificate, expected)
+
+### Test 5: Nginx listening on 443
+Command: sudo ss -tlnp | grep ":443 "
+Result: Nginx listening on 0.0.0.0:443
+
+## Notes
+- Self-signed certificate causes browser warnings (expected for development)
+- Use `curl -k` to bypass certificate validation for testing
+- In production, replace with a CA-signed certificate (e.g., Let's Encrypt)
+- QEMU hostfwd: host port 8443 → guest port 443
+
+No private key contents included in this file.
