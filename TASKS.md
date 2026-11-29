@@ -578,18 +578,18 @@ Review: We'll read each other's sections and check that the instructions actuall
 
 ### 9.1 README
 
-- [ ] Explain what the project does.
-- [ ] List the prerequisites.
-- [ ] Explain how to install and configure it.
-- [ ] Show how to run and deploy it.
-- [ ] Include the project structure.
-- [ ] Document configuration and environment variables without exposing secrets.
-- [ ] Add links to the detailed guides and troubleshooting notes.
-- [ ] Mention that this lab uses a self-signed certificate.
+- [x] Explain what the project does.
+- [x] List the prerequisites.
+- [x] Explain how to install and configure it.
+- [x] Show how to run and deploy it.
+- [x] Include the project structure.
+- [x] Document configuration and environment variables without exposing secrets.
+- [x] Add links to the detailed guides and troubleshooting notes.
+- [x] Mention that this lab uses a self-signed certificate.
 
 Save this:
 
-- [ ] Root `README.md`
+- [x] Root `README.md`
 
 ### 9.2 Architecture notes
 
@@ -604,28 +604,28 @@ Save this:
 
 ### 9.3 Deployment guide
 
-- [ ] Write the deployment steps in the order someone should follow them.
-- [ ] Include the commands needed at each step.
-- [ ] Show how to check that each step worked.
-- [ ] Explain how to run the Ansible deployment.
-- [ ] Explain how to test HTTP-to-HTTPS redirection and HTTPS access.
-- [ ] Explain the hostname and local `/etc/hosts` setup.
+- [x] Write the deployment steps in the order someone should follow them.
+- [x] Include the commands needed at each step.
+- [x] Show how to check that each step worked.
+- [x] Explain how to run the Ansible deployment.
+- [x] Explain how to test HTTP-to-HTTPS redirection and HTTPS access.
+- [x] Explain the hostname and local `/etc/hosts` setup.
 
 Save this:
 
-- [ ] `09_documentation/deployment_guide.md`
+- [x] `09_documentation/deployment_guide.md`
 
 ### 9.4 Troubleshooting guide
 
-- [ ] Cover common Docker build and startup problems.
-- [ ] Cover Ansible, SSH, inventory, and permission problems.
-- [ ] Cover Nginx `502 Bad Gateway` and incorrect upstream/port settings.
-- [ ] Cover certificate path, permission, expiry, and trust problems.
-- [ ] For each issue, explain the likely cause and how to fix or investigate it.
+- [x] Cover common Docker build and startup problems.
+- [x] Cover Ansible, SSH, inventory, and permission problems.
+- [x] Cover Nginx `502 Bad Gateway` and incorrect upstream/port settings.
+- [x] Cover certificate path, permission, expiry, and trust problems.
+- [x] For each issue, explain the likely cause and how to fix or investigate it.
 
 Save this:
 
-- [ ] `09_documentation/troubleshooting.md`
+- [x] `09_documentation/troubleshooting.md`
 
 Stage 9 is complete when: Someone who wasn't involved in building the project can follow the docs to understand, run, and check it.
 
@@ -649,36 +649,36 @@ Save this:
 
 ### 10.2 Write the project summary
 
-- [ ] Summarize what we built and how the pieces fit together.
-- [ ] Describe the main problems we ran into.
-- [ ] Explain how we solved them.
-- [ ] Write down what we learned.
-- [ ] Mention possible improvements, making it clear which ones are future work.
+- [x] Summarize what we built and how the pieces fit together.
+- [x] Describe the main problems we ran into.
+- [x] Explain how we solved them.
+- [x] Write down what we learned.
+- [x] Mention possible improvements, making it clear which ones are future work.
 
 Save this:
 
-- [ ] `10_delivery/project_summary.md`
+- [x] `10_delivery/project_summary.md`
 
 ### 10.3 Record the final project structure
 
-- [ ] Generate a `tree` or `find` listing of the repository.
-- [ ] Check that every required evidence file exists and can be read.
+- [x] Generate a `tree` or `find` listing of the repository.
+- [x] Check that every required evidence file exists and can be read.
 
 Save this:
 
-- [ ] `10_delivery/final_structure.txt`
+- [x] `10_delivery/final_structure.txt`
 
 ### 10.4 Record what each of us contributed
 
-- [ ] Describe the final task split.
-- [ ] Record Mava's actual contributions.
+- [x] Describe the final task split.
+- [x] Record Mava's actual contributions.
 - [ ] Record Amir's actual contributions.
-- [ ] Mention the challenges each of us faced and how we handled them.
-- [ ] Make sure the report reflects what we really did, including any changes from the original plan.
+- [x] Mention the challenges each of us faced and how we handled them.
+- [x] Make sure the report reflects what we really did, including any changes from the original plan.
 
 Save this:
 
-- [ ] `10_delivery/team_contribution.md`
+- [x] `10_delivery/team_contribution.md`
 
 ### 10.5 Final check
 

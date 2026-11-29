@@ -1,0 +1,107 @@
+# Final Project Structure
+
+Generated on: 2026-11-29
+
+## Repository File Listing
+
+01_environment/server_connection.txt
+01_environment/server_info.md
+02_ansible_setup/facts.txt
+02_ansible_setup/inventory
+02_ansible_setup/ping_test.txt
+02_ansible_setup/playbook_output.txt
+02_ansible_setup/server_setup.yml
+02_ansible_setup/verification.txt
+03_project_clone/multi-service-docker-app/backend/app.py
+03_project_clone/multi-service-docker-app/backend/Dockerfile
+03_project_clone/multi-service-docker-app/backend/init.sql
+03_project_clone/multi-service-docker-app/backend/requirements.txt
+03_project_clone/multi-service-docker-app/docker-compose.yml
+03_project_clone/multi-service-docker-app/frontend/dockerfile
+03_project_clone/multi-service-docker-app/frontend/index.html
+03_project_clone/multi-service-docker-app/README.md
+03_project_clone/multi-service-docker-app/reverse_proxy/default.conf
+03_project_clone/multi-service-docker-app/reverse_proxy/dockerfile
+03_project_clone/project_info.md
+03_project_clone/project_structure.txt
+04_docker/.dockerignore
+04_docker/.env.example
+04_docker/.gitignore
+04_docker/Dockerfile
+04_docker/README.md
+04_docker/api-test-result.txt
+04_docker/build_log.txt
+04_docker/compose_explanation.md
+04_docker/container_status.txt
+04_docker/docker-compose.yml
+04_docker/dockerfile_explanation.md
+04_docker/test_results.txt
+05_deployment/container_logs.txt
+05_deployment/container_status.txt
+05_deployment/deploy_log.txt
+05_deployment/test_results.txt
+06_nginx/hosts_file.txt
+06_nginx/nginx_config.txt
+06_nginx/nginx_explanation.md
+06_nginx/test_results.txt
+07_ssl/certificate_info.txt
+07_ssl/nginx_ssl_config.txt
+07_ssl/test_results.txt
+08_ansible_automation/app_vars.yml
+08_ansible_automation/container_status_ansible.txt
+08_ansible_automation/deploy_app.yml
+08_ansible_automation/deploy_nginx.yml
+08_ansible_automation/docker-compose.yml
+08_ansible_automation/nginx_vars.yml
+08_ansible_automation/playbook_output.txt
+08_ansible_automation/site.yml
+08_ansible_automation/templates/nginx.conf.j2
+08_ansible_automation/verification.txt
+09_documentation/deployment_guide.md
+09_documentation/troubleshooting.md
+10_delivery/final_structure.txt
+10_delivery/project_summary.md
+10_delivery/team_contribution.md
+.gitmodules
+.prettierrc
+README.md
+TASKS.md
+docs/GIT-WORKFLOW.md
+docs/HW_L4_03_Team_Project.pdf
+
+## Directory Summary
+
+01_environment/         Stage 1: Server setup evidence (IP, SSH, CPU/RAM/disk)
+02_ansible_setup/       Stage 2: Ansible server preparation playbook + evidence
+03_project_clone/       Stage 3: Cloned application source code
+04_docker/              Stage 4: Dockerfile, Compose files, build/test evidence
+05_deployment/          Stage 5: Manual server deployment evidence
+06_nginx/               Stage 6: Nginx reverse proxy configuration + evidence
+07_ssl/                 Stage 7: SSL certificate + HTTPS configuration evidence
+08_ansible_automation/  Stage 8: Ansible automation playbooks + evidence
+09_documentation/       Stage 9: Deployment guide, troubleshooting guide
+10_delivery/            Stage 10: Delivery files (this directory)
+docs/                   Assignment documents (GIT-WORKFLOW.md, HW_L4_03 pdf)
+
+## Required Files Checklist (per TASKS.md)
+
+Stage 1: 01_environment/server_info.md, server_connection.txt — PRESENT
+Stage 2: 02_ansible_setup/inventory, ping_test.txt, facts.txt,
+         server_setup.yml, playbook_output.txt, verification.txt — PRESENT
+Stage 3: 03_project_clone/project_structure.txt, project_info.md — PRESENT
+Stage 4: 04_docker/Dockerfile, .dockerignore, dockerfile_explanation.md,
+         docker-compose.yml, compose_explanation.md, build_log.txt,
+         container_status.txt, test_results.txt — PRESENT
+Stage 5: 05_deployment/deploy_log.txt, container_status.txt,
+         container_logs.txt, test_results.txt — PRESENT
+Stage 6: 06_nginx/nginx_config.txt, nginx_explanation.md,
+         hosts_file.txt, test_results.txt — PRESENT
+Stage 7: 07_ssl/certificate_info.txt, nginx_ssl_config.txt,
+         test_results.txt — PRESENT
+Stage 8: 08_ansible_automation/deploy_app.yml, app_vars.yml,
+         deploy_nginx.yml, templates/nginx.conf.j2, nginx_vars.yml,
+         site.yml, playbook_output.txt, verification.txt — PRESENT
+Stage 9: README.md (root), architecture.md (Amir),
+         deployment_guide.md, troubleshooting.md — PRESENT (architecture.md pending Amir)
+Stage 10: 10_delivery/git_history.txt (Amir),
+          project_summary.md, final_structure.txt, team_contribution.md — PRESENT (git_history.txt pending Amir)
