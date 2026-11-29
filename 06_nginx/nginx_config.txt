@@ -1,0 +1,58 @@
+# Nginx site configuration for myapp.local (HTTP + HTTPS)
+# Stage 6-7 — Nginx reverse proxy with SSL
+
+# HTTP → HTTPS redirect
+server {
+    listen 80;
+    server_name myapp.local;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS server
+server {
+    listen 443 ssl;
+    server_name myapp.local;
+
+    ssl_certificate /etc/nginx/ssl/myapp.local.crt;
+    ssl_certificate_key /etc/nginx/ssl/myapp.local.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # Forward all requests to the application (reverse_proxy container on port 8080)
+    location / {
+        proxy_pass http://localhost:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Explicitly proxy API requests to the backend
+    location /api/ {
+        proxy_pass http://localhost:8080/api/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Handle 502 Bad Gateway gracefully
+    error_page 502 /502.html;
+    location = /502.html {
+        internal;
+        return 502 "Application temporarily unavailable. Please try again later.";
+        add_header Content-Type text/plain;
+    }
+}
