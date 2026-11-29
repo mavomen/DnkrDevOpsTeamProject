@@ -1,0 +1,40 @@
+# Stage 4 - Runtime Test Results
+
+## Environment
+- Application: multi-service-docker-app
+- Orchestration: Docker Compose
+- Database: PostgreSQL 15 Alpine
+- Application access: http://localhost:8080
+
+## Build
+- Docker Compose build: PASS
+- Backend image build: PASS (multi-stage, non-root user)
+- Frontend image build: PASS
+- Reverse proxy image build: PASS
+
+## Container Health
+- db: healthy
+- backend: running
+- frontend: healthy
+- reverse_proxy: healthy
+
+## Runtime Tests
+- Frontend HTTP response: 200 OK
+- API HTTP response: 200 OK
+- API healthz: healthy
+- Visit counter increment: PASS (1, 2, 3)
+- Database persistence: PASS
+
+## Network and Port Exposure
+- Reverse proxy host port: 8080
+- Backend host port exposure: none
+- PostgreSQL host port exposure: none
+- Internal backend and database communication: PASS
+
+## Fixes Applied
+- Backend Dockerfile: multi-stage build with non-root user (appuser)
+- Backend app.py: per-request DB connections with autocommit, /healthz endpoint
+- Compose: backend uses 04_docker/Dockerfile, service_started conditions
+
+## Overall
+All build and runtime tests passed.

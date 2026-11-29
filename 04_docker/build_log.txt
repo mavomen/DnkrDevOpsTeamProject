@@ -1,0 +1,130 @@
+ Image tarek-multi-service-app-frontend Building 
+ Image tarek-multi-service-app-reverse_proxy Building 
+ Image tarek-multi-service-app-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.02kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.0s
+
+#3 [frontend internal] load build definition from dockerfile
+#3 transferring dockerfile: 105B done
+#3 DONE 0.0s
+
+#4 [reverse_proxy internal] load build definition from dockerfile
+#4 transferring dockerfile: 105B done
+#4 DONE 0.0s
+
+#5 [reverse_proxy internal] load metadata for docker.io/library/nginx:alpine
+#5 ...
+
+#6 [backend internal] load metadata for public.ecr.aws/docker/library/python:3.12-slim
+#6 DONE 1.3s
+
+#7 [backend internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [backend builder 1/5] FROM public.ecr.aws/docker/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve public.ecr.aws/docker/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 transferring context: 329B done
+#9 DONE 0.0s
+
+#10 [backend builder 2/5] WORKDIR /app
+#10 CACHED
+
+#11 [backend builder 3/5] RUN apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [backend runtime 4/5] COPY 03_project_clone/multi-service-docker-app/backend/app.py .
+#12 CACHED
+
+#13 [backend builder 5/5] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt &&     pip install --no-cache-dir --prefix=/install gunicorn==23.0.0
+#13 CACHED
+
+#14 [backend runtime 3/5] COPY --from=builder /install /usr/local
+#14 CACHED
+
+#15 [backend builder 4/5] COPY 03_project_clone/multi-service-docker-app/backend/requirements.txt .
+#15 CACHED
+
+#16 [backend runtime 5/5] RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app
+#16 CACHED
+
+#17 [backend] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:92f897281abe360a525d288b596600db2e5e99542d3faab6d549c60e8f3ee89e done
+#17 exporting config sha256:4d396cfb6745a14bf16dac90a030850c681e60abfaa00f750eb46b967e36062f done
+#17 exporting attestation manifest sha256:6d3de0edb1e8320ec76bd8c2f81113d79744c3bbe0a8b340aa5c00c3dbe51d79 0.0s done
+#17 exporting manifest list sha256:9c495cb71ec8267321ab3b47ca60b05810624cc6bf5c3fc30f2c5ec50b014550 done
+#17 naming to docker.io/library/tarek-multi-service-app-backend:latest
+#17 naming to docker.io/library/tarek-multi-service-app-backend:latest done
+#17 unpacking to docker.io/library/tarek-multi-service-app-backend:latest done
+#17 DONE 0.1s
+
+#18 [backend] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#5 [reverse_proxy internal] load metadata for docker.io/library/nginx:alpine
+#5 DONE 11.1s
+
+#19 [frontend internal] load .dockerignore
+#19 transferring context: 2B done
+#19 DONE 0.0s
+
+#20 [reverse_proxy internal] load .dockerignore
+#20 transferring context: 2B done
+#20 DONE 0.0s
+
+#21 [frontend internal] load build context
+#21 transferring context: 32B done
+#21 DONE 0.0s
+
+#22 [reverse_proxy internal] load build context
+#22 transferring context: 34B done
+#22 DONE 0.0s
+
+#23 [reverse_proxy 1/2] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#23 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#23 DONE 0.0s
+
+#24 [frontend 2/2] COPY index.html /usr/share/nginx/html/index.html
+#24 CACHED
+
+#25 [reverse_proxy 2/2] COPY default.conf /etc/nginx/conf.d/default.conf
+#25 CACHED
+
+#26 [frontend] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:53a73759f8b89173500a9231ab89271c4cf469b4f59c0965894900f7d3e2bd82 done
+#26 exporting config sha256:5792c72b494dcd09d6c451f6722f92e13a56d8d9e7b1f9bfe80b501c5b94dd36 done
+#26 exporting attestation manifest sha256:73f879ea5b6b1bd2a51bb8a8f7da514d90c5ca1b2583545e1d222187bc451da3 0.0s done
+#26 exporting manifest list sha256:90ea1d1bef2e3c0fc10e13e3ff73f605a4de63ebf02cfba377f31be3d6e1d91f 0.0s done
+#26 naming to docker.io/library/tarek-multi-service-app-frontend:latest
+#26 naming to docker.io/library/tarek-multi-service-app-frontend:latest done
+#26 unpacking to docker.io/library/tarek-multi-service-app-frontend:latest done
+#26 DONE 0.1s
+
+#27 [reverse_proxy] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:72b70372c50de47299ae80ca44f1ee0e9038986cdf880faf21b250a7ddcf4736 done
+#27 exporting config sha256:89d6303b2b0e6524d67200481e329fc2dc89aed547fda8f2d10ce6c2d8a552a3 done
+#27 exporting attestation manifest sha256:8336979df7c37f5a196f556a3df539c240f7add7e575b29cb98d6625a2885b32 0.0s done
+#27 exporting manifest list sha256:d2ed71111ecebd82076efc7042928f00639a7d1603f32a8bd37776c895882ae5 0.0s done
+#27 naming to docker.io/library/tarek-multi-service-app-reverse_proxy:latest done
+#27 unpacking to docker.io/library/tarek-multi-service-app-reverse_proxy:latest done
+#27 DONE 0.1s
+
+#28 [frontend] resolving provenance for metadata file
+#28 DONE 0.1s
+
+#29 [reverse_proxy] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image tarek-multi-service-app-backend Built 
+ Image tarek-multi-service-app-frontend Built 
+ Image tarek-multi-service-app-reverse_proxy Built 

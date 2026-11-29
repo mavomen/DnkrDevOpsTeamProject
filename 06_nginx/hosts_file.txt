@@ -1,0 +1,8 @@
+# /etc/hosts entry for Stage 6 — Nginx reverse proxy
+# Maps the application hostname to the local machine (QEMU user-mode networking
+# binds the guest to localhost, so host port 8081 is forwarded to guest port 80)
+
+127.0.0.1 myapp.local
+
+# Verification:
+# getent hosts myapp.local  ->  127.0.0.1 myapp.local

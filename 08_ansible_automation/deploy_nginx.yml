@@ -1,0 +1,67 @@
+---
+# Stage 8.3 — Automate Nginx and SSL configuration
+- name: Deploy Nginx reverse proxy with SSL
+  hosts: all
+  become: yes
+  vars_files:
+    - nginx_vars.yml
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Create SSL certificate directory
+      file:
+        path: /etc/nginx/ssl
+        state: directory
+        mode: "0755"
+
+    - name: Generate self-signed SSL certificate
+      command: openssl req -x509 -nodes -days {{ ssl_cert_days }} -newkey rsa:2048 -keyout {{ ssl_key_path }} -out {{ ssl_cert_path }} -subj "/C={{ ssl_cert_country }}/ST={{ ssl_cert_state }}/L={{ ssl_cert_locality }}/O={{ ssl_cert_organization }}/CN={{ ssl_cert_common_name }}" -addext "subjectAltName=DNS:{{ ssl_cert_common_name }}"
+      args:
+        creates: "{{ ssl_cert_path }}"
+
+    - name: Set restrictive permissions on private key
+      file:
+        path: "{{ ssl_key_path }}"
+        mode: "0600"
+
+    - name: Set restrictive permissions on certificate
+      file:
+        path: "{{ ssl_cert_path }}"
+        mode: "0644"
+
+    - name: Deploy Nginx configuration from template
+      template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/{{ ssl_hostname }}
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Enable site
+      file:
+        src: /etc/nginx/sites-available/{{ ssl_hostname }}
+        dest: /etc/nginx/sites-enabled/{{ ssl_hostname }}
+        state: link
+        force: yes
+
+    - name: Disable default Nginx site
+      file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+
+    - name: Validate Nginx configuration before reload
+      command: nginx -t
+      changed_when: false
+
+  handlers:
+    - name: Reload Nginx
+      service:
+        name: nginx
+        state: reloaded

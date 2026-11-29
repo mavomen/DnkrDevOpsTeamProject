@@ -1,0 +1,5 @@
+NAME                                      IMAGE                                              COMMAND                  SERVICE         CREATED          STATUS                   PORTS
+tarek-multi-service-app-backend-1         tarek-multi-service-app-backend                    "gunicorn --bind 0.0…"   backend         31 seconds ago   Up 30 seconds            5000/tcp
+tarek-multi-service-app-db-1              public.ecr.aws/docker/library/postgres:15-alpine   "docker-entrypoint.s…"   db              6 minutes ago    Up 6 minutes (healthy)   5432/tcp
+tarek-multi-service-app-frontend-1        tarek-multi-service-app-frontend                   "/docker-entrypoint.…"   frontend        6 minutes ago    Up 6 minutes (healthy)   80/tcp
+tarek-multi-service-app-reverse_proxy-1   tarek-multi-service-app-reverse_proxy              "/docker-entrypoint.…"   reverse_proxy   6 minutes ago    Up 6 minutes (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp

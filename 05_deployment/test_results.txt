@@ -1,0 +1,45 @@
+# Stage 5 — Deployment Test Results
+
+## Server-side test
+- Connection: ssh -p 2222 mava@localhost (QEMU user-mode networking)
+- Server: Ubuntu 22.04 LTS, QEMU/KVM local VM
+
+### Test: Frontend HTTP response
+Command: curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/
+Result: 200
+
+### Test: API HTTP response
+Command: curl -s http://localhost:8080/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":1}
+
+### Test: Visit counter increment (2nd request)
+Command: curl -s http://localhost:8080/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":2}
+
+### Test: Visit counter increment (3rd request)
+Command: curl -s http://localhost:8080/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":3}
+
+## Control machine test (via QEMU hostfwd port 8080)
+### Test: Frontend from control machine
+Command: curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/
+Result: 200
+
+### Test: API from control machine
+Command: curl -s http://localhost:8080/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":4}
+
+## Summary
+- Application is running on the server at port 8080
+- Reverse proxy (Nginx) forwards to backend (Flask)
+- Backend connects to PostgreSQL database
+- Visit counter increments correctly across requests
+- All containers healthy: db, backend, frontend, reverse_proxy
+
+## Deployment details
+- Deployment directory: ~/deploy/multi-service-docker-app/
+- File transfer method: rsync
+- Docker Compose version: 1.29.2
+- Docker version: 29.1.3
+
+No secrets included in this file.

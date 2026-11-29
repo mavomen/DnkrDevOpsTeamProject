@@ -1,0 +1,41 @@
+# Stage 6 — Nginx Reverse Proxy Test Results
+
+## Configuration
+- Hostname: myapp.local
+- Nginx listen port: 80 (on server)
+- QEMU hostfwd: host port 8081 → guest port 80
+- Application upstream: http://localhost:8080 (reverse_proxy container)
+- Control machine /etc/hosts: 127.0.0.1 myapp.local
+
+## Tests
+
+### Test 1: Frontend via Nginx reverse proxy
+Command: curl -s -i --max-time 10 http://myapp.local:8081/
+Result: HTTP/1.1 200 OK
+Server header: nginx/1.18.0 (Ubuntu)
+Content: HTML page with "Welcome to the Multi-Service Docker App"
+
+### Test 2: API via Nginx reverse proxy
+Command: curl -s --max-time 10 http://myapp.local:8081/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":4}
+
+### Test 3: Visit counter via Nginx
+Command: curl -s --max-time 10 http://myapp.local:8081/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":5}
+
+### Test 4: Hostname resolution
+Command: getent hosts myapp.local
+Result: 127.0.0.1 myapp.local
+
+### Test 5: Nginx is listening on port 80
+Command: sudo ss -tlnp | grep ":80 "
+Result: Nginx listening on 0.0.0.0:80 and [::]:80
+
+## Summary
+- Nginx successfully reverse-proxies to the application on port 8080
+- Hostname myapp.local resolves correctly
+- Frontend and API both accessible through Nginx
+- Visit counter increments correctly through the proxy
+- No 502 Bad Gateway errors observed
+
+No secrets included in this file.
