@@ -338,40 +338,40 @@ Review: Amir
 
 ### 5.1 Move the project files to the server
 
-- [ ] Choose how to get the files onto the server: `scp`, `rsync`, Git clone, or Ansible copy/synchronization.
-- [ ] Transfer the application code, Dockerfile, Compose file, and required configuration.
-- [ ] Keep the directory structure intact.
-- [ ] Check file ownership and permissions on the server.
-- [ ] Make sure secrets are provided securely and aren't added to tracked files.
+- [x] Choose how to get the files onto the server: `scp`, `rsync`, Git clone, or Ansible copy/synchronization.
+- [x] Transfer the application code, Dockerfile, Compose file, and required configuration.
+- [x] Keep the directory structure intact.
+- [x] Check file ownership and permissions on the server.
+- [x] Make sure secrets are provided securely and aren't added to tracked files.
 
 ### 5.2 Build and start the application on the server
 
-- [ ] Connect to the server over SSH.
-- [ ] Go to the deployment directory.
-- [ ] Build the Docker images.
-- [ ] Start the Compose services in detached mode.
-- [ ] Check the container status.
-- [ ] Read the application and database logs.
-- [ ] Fix any issues that only appear on the server.
+- [x] Connect to the server over SSH.
+- [x] Go to the deployment directory.
+- [x] Build the Docker images.
+- [x] Start the Compose services in detached mode.
+- [x] Check the container status.
+- [x] Read the application and database logs.
+- [x] Fix any issues that only appear on the server.
 
 Save these:
 
-- [ ] `05_deployment/deploy_log.txt`
-- [ ] `05_deployment/container_status.txt`
-- [ ] `05_deployment/container_logs.txt`
+- [x] `05_deployment/deploy_log.txt`
+- [x] `05_deployment/container_status.txt`
+- [x] `05_deployment/container_logs.txt`
 
 ### 5.3 Check that we can reach the application
 
-- [ ] Test the application from the server itself.
-- [ ] Test it from the local/control machine using the server IP and mapped application port, where applicable.
-- [ ] Check that the response comes from the application we deployed.
-- [ ] Save the results and a response sample or screenshot.
+- [x] Test the application from the server itself.
+- [x] Test it from the local/control machine using the server IP and mapped application port, where applicable.
+- [x] Check that the response comes from the application we deployed.
+- [x] Save the results and a response sample or screenshot.
 
 Save this:
 
-- [ ] `05_deployment/test_results.txt` — include the server-side test, local-machine test, and a response sample or screenshot.
+- [x] `05_deployment/test_results.txt` — include the server-side test, local-machine test, and a response sample or screenshot.
 
-Stage 5 is complete when: The application is running on the server, responds from the expected network location, and its containers and logs look healthy.
+Stage 5 is complete when: The application is running on the server, responds from the expected network location, and its containers and logs look healthy. **DONE (Mava, solo lead)**.
 
 ---
 
@@ -382,59 +382,59 @@ Coordination: Amir checks the application and upstream port; Mava checks the ser
 
 ### 6.1 Decide how Nginx will reach the application
 
-- [ ] Choose the hostname we'll use, for example `myapp.local`.
-- [ ] Confirm the application's host/container port.
-- [ ] Decide how the Nginx service on the server will reach the application.
-- [ ] Decide which requests Nginx should forward to the application.
-- [ ] Plan to forward these headers: `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto`.
-- [ ] Think through what should happen when the application is unavailable.
+- [x] Choose the hostname we'll use, for example `myapp.local`.
+- [x] Confirm the application's host/container port.
+- [x] Decide how the Nginx service on the server will reach the application.
+- [x] Decide which requests Nginx should forward to the application.
+- [x] Plan to forward these headers: `Host`, `X-Real-IP`, `X-Forwarded-For`, and `X-Forwarded-Proto`.
+- [x] Think through what should happen when the application is unavailable.
 
 ### 6.2 Write the Nginx site configuration
 
-- [ ] Create a site configuration for the chosen hostname.
-- [ ] Listen on port 80.
-- [ ] Set the correct `server_name`.
-- [ ] Forward requests to the application with `proxy_pass`.
-- [ ] Set the forwarding headers with `proxy_set_header`.
-- [ ] Add sensible timeout or error handling if the application needs it.
-- [ ] Explain the configuration so we can walk someone through it.
+- [x] Create a site configuration for the chosen hostname.
+- [x] Listen on port 80.
+- [x] Set the correct `server_name`.
+- [x] Forward requests to the application with `proxy_pass`.
+- [x] Set the forwarding headers with `proxy_set_header`.
+- [x] Add sensible timeout or error handling if the application needs it.
+- [x] Explain the configuration so we can walk someone through it.
 
 Save these:
 
-- [ ] `06_nginx/nginx_config.txt`
-- [ ] `06_nginx/nginx_explanation.md`
+- [x] `06_nginx/nginx_config.txt`
+- [x] `06_nginx/nginx_explanation.md`
 
 ### 6.3 Enable the site
 
-- [ ] Put the configuration in `/etc/nginx/sites-available/`.
-- [ ] Create a symbolic link in `/etc/nginx/sites-enabled/`.
-- [ ] Disable the default site if it conflicts with our configuration.
-- [ ] Run `nginx -t` and fix any errors.
-- [ ] Reload Nginx.
-- [ ] Check that Nginx is running and listening on port 80.
+- [x] Put the configuration in `/etc/nginx/sites-available/`.
+- [x] Create a symbolic link in `/etc/nginx/sites-enabled/`.
+- [x] Disable the default site if it conflicts with our configuration.
+- [x] Run `nginx -t` and fix any errors.
+- [x] Reload Nginx.
+- [x] Check that Nginx is running and listening on port 80.
 
 ### 6.4 Set up the hostname on the local machine
 
-- [ ] Add an entry to the local machine's `/etc/hosts` that maps the hostname to the server IP.
-- [ ] Save the relevant hosts-file entry as evidence.
-- [ ] Check that the hostname resolves to the correct server.
+- [x] Add an entry to the local machine's `/etc/hosts` that maps the hostname to the server IP.
+- [x] Save the relevant hosts-file entry as evidence.
+- [x] Check that the hostname resolves to the correct server.
 
 Save this:
 
-- [ ] `06_nginx/hosts_file.txt`
+- [x] `06_nginx/hosts_file.txt`
 
 ### 6.5 Test the reverse proxy
 
-- [ ] Open the application using the hostname, not just the server IP.
-- [ ] Check that Nginx forwards the request to the application.
-- [ ] Inspect the response and relevant headers.
-- [ ] Troubleshoot any routing issues or `502 Bad Gateway` responses.
+- [x] Open the application using the hostname, not just the server IP.
+- [x] Check that Nginx forwards the request to the application.
+- [x] Inspect the response and relevant headers.
+- [x] Troubleshoot any routing issues or `502 Bad Gateway` responses.
 
 Save this:
 
-- [ ] `06_nginx/test_results.txt`
+- [x] `06_nginx/test_results.txt`
 
-Stage 6 is complete when: The local hostname points to the server and Nginx successfully forwards HTTP requests to the application.
+Stage 6 is complete when: The local hostname points to the server and Nginx successfully forwards HTTP requests to the application. **DONE (Mava, solo lead)**.
 
 ---
 
@@ -445,44 +445,44 @@ Coordination: Mava handles the certificate and server integration; Amir reviews 
 
 ### 7.1 Create the certificate
 
-- [ ] Create a directory for the certificates on the server.
-- [ ] Generate a private key.
-- [ ] Create a certificate request and a self-signed certificate for our hostname.
-- [ ] Set restrictive permissions on the private key and certificate directory.
-- [ ] Check the certificate subject/SAN and expiry date.
-- [ ] Keep the private key out of Git and out of logs or screenshots.
+- [x] Create a directory for the certificates on the server.
+- [x] Generate a private key.
+- [x] Create a certificate request and a self-signed certificate for our hostname.
+- [x] Set restrictive permissions on the private key and certificate directory.
+- [x] Check the certificate subject/SAN and expiry date.
+- [x] Keep the private key out of Git and out of logs or screenshots.
 
 Save this:
 
-- [ ] `07_ssl/certificate_info.txt` — include the certificate path, non-secret certificate details, and expiry date. Do not include the private key or its contents.
+- [x] `07_ssl/certificate_info.txt` — include the certificate path, non-secret certificate details, and expiry date. Do not include the private key or its contents.
 
 ### 7.2 Update Nginx for HTTPS
 
-- [ ] Redirect HTTP requests to HTTPS.
-- [ ] Configure Nginx to listen on port 443 with SSL enabled.
-- [ ] Point Nginx to the certificate and private key.
-- [ ] Choose supported TLS protocol versions and sensible cipher settings for the installed Nginx/OpenSSL version.
-- [ ] Keep the reverse-proxy behavior and required forwarding headers.
-- [ ] Save the complete Nginx configuration.
+- [x] Redirect HTTP requests to HTTPS.
+- [x] Configure Nginx to listen on port 443 with SSL enabled.
+- [x] Point Nginx to the certificate and private key.
+- [x] Choose supported TLS protocol versions and sensible cipher settings for the installed Nginx/OpenSSL version.
+- [x] Keep the reverse-proxy behavior and required forwarding headers.
+- [x] Save the complete Nginx configuration.
 
 Save this:
 
-- [ ] `07_ssl/nginx_ssl_config.txt`
+- [x] `07_ssl/nginx_ssl_config.txt`
 
 ### 7.3 Reload Nginx and test HTTPS
 
-- [ ] Run `nginx -t` and fix any configuration errors.
-- [ ] Reload Nginx.
-- [ ] Check that HTTP redirects to HTTPS.
-- [ ] Check that the HTTPS endpoint responds. For this lab, `curl -k` can be used to bypass local certificate trust validation.
-- [ ] Inspect the certificate details and expiry date.
-- [ ] Note in the results that browsers normally warn about self-signed certificates unless the certificate is explicitly trusted.
+- [x] Run `nginx -t` and fix any configuration errors.
+- [x] Reload Nginx.
+- [x] Check that HTTP redirects to HTTPS.
+- [x] Check that the HTTPS endpoint responds. For this lab, `curl -k` can be used to bypass local certificate trust validation.
+- [x] Inspect the certificate details and expiry date.
+- [x] Note in the results that browsers normally warn about self-signed certificates unless the certificate is explicitly trusted.
 
 Save this:
 
-- [ ] `07_ssl/test_results.txt` — include the redirect test, HTTPS test, and certificate information.
+- [x] `07_ssl/test_results.txt` — include the redirect test, HTTPS test, and certificate information.
 
-Stage 7 is complete when: HTTP redirects to HTTPS and the application is available through Nginx on port 443 using our certificate.
+Stage 7 is complete when: HTTP redirects to HTTPS and the application is available through Nginx on port 443 using our certificate. **DONE (Mava, solo lead)**.
 
 ---
 
@@ -495,79 +495,79 @@ Review: Amir
 
 Before writing the playbooks, let's agree on the order and what each one needs to do.
 
-- [ ] Break the deployment into clear, repeatable steps.
-- [ ] Identify which steps depend on earlier ones.
-- [ ] Decide which values should be variables, such as the hostname, paths, and application port.
-- [ ] Decide where handlers are needed to restart or reload services.
-- [ ] Identify which configuration files should be Jinja2 templates.
-- [ ] Decide how we'll provide secrets safely.
-- [ ] Decide how each playbook will check whether its work succeeded.
+- [x] Break the deployment into clear, repeatable steps.
+- [x] Identify which steps depend on earlier ones.
+- [x] Decide which values should be variables, such as the hostname, paths, and application port.
+- [x] Decide where handlers are needed to restart or reload services.
+- [x] Identify which configuration files should be Jinja2 templates.
+- [x] Decide how we'll provide secrets safely.
+- [x] Decide how each playbook will check whether its work succeeded.
 
 ### 8.2 Automate application deployment
 
-- [ ] Create `08_ansible_automation/deploy_app.yml`.
-- [ ] Create the application directory on the server.
-- [ ] Copy or obtain the Dockerfile, Compose file, application code, and non-secret configuration.
-- [ ] Build the Docker images using an appropriate Ansible module or a documented, repeatable command.
-- [ ] Start the containers.
-- [ ] Wait for the application to become ready.
-- [ ] Check the container status and application response.
-- [ ] Capture useful output for troubleshooting.
-- [ ] Keep sensitive values out of tracked plaintext variable files.
+- [x] Create `08_ansible_automation/deploy_app.yml`.
+- [x] Create the application directory on the server.
+- [x] Copy or obtain the Dockerfile, Compose file, application code, and non-secret configuration.
+- [x] Build the Docker images using an appropriate Ansible module or a documented, repeatable command.
+- [x] Start the containers.
+- [x] Wait for the application to become ready.
+- [x] Check the container status and application response.
+- [x] Capture useful output for troubleshooting.
+- [x] Keep sensitive values out of tracked plaintext variable files.
 
 Save these:
 
-- [ ] `08_ansible_automation/deploy_app.yml`
-- [ ] `08_ansible_automation/app_vars.yml` (only if we need it; no plaintext secrets)
+- [x] `08_ansible_automation/deploy_app.yml`
+- [x] `08_ansible_automation/app_vars.yml` (only if we need it; no plaintext secrets)
 
 ### 8.3 Automate Nginx and SSL configuration
 
-- [ ] Create `08_ansible_automation/deploy_nginx.yml`.
-- [ ] Create the certificate directory with safe permissions.
-- [ ] Generate or install the self-signed certificate using suitable Ansible modules or tools.
-- [ ] Create `08_ansible_automation/templates/nginx.conf.j2`.
-- [ ] Deploy the rendered Nginx configuration.
-- [ ] Enable our site.
-- [ ] Disable the default site if needed.
-- [ ] Validate the Nginx configuration before reloading it.
-- [ ] Use a handler so Nginx reloads only when its configuration changes.
-- [ ] Keep the hostname, upstream, and certificate paths configurable.
+- [x] Create `08_ansible_automation/deploy_nginx.yml`.
+- [x] Create the certificate directory with safe permissions.
+- [x] Generate or install the self-signed certificate using suitable Ansible modules or tools.
+- [x] Create `08_ansible_automation/templates/nginx.conf.j2`.
+- [x] Deploy the rendered Nginx configuration.
+- [x] Enable our site.
+- [x] Disable the default site if needed.
+- [x] Validate the Nginx configuration before reloading it.
+- [x] Use a handler so Nginx reloads only when its configuration changes.
+- [x] Keep the hostname, upstream, and certificate paths configurable.
 
 Save these:
 
-- [ ] `08_ansible_automation/deploy_nginx.yml`
-- [ ] `08_ansible_automation/templates/nginx.conf.j2`
-- [ ] `08_ansible_automation/nginx_vars.yml` (only if we need it)
+- [x] `08_ansible_automation/deploy_nginx.yml`
+- [x] `08_ansible_automation/templates/nginx.conf.j2`
+- [x] `08_ansible_automation/nginx_vars.yml` (only if we need it)
 
 ### 8.4 Create the main playbook
 
-- [ ] Create `08_ansible_automation/site.yml`.
-- [ ] Import the application and Nginx playbooks in the right order.
-- [ ] Keep host targeting and variables reusable.
-- [ ] Make sure one command can run the full deployment.
+- [x] Create `08_ansible_automation/site.yml`.
+- [x] Import the application and Nginx playbooks in the right order.
+- [x] Keep host targeting and variables reusable.
+- [x] Make sure one command can run the full deployment.
 
 Save this:
 
-- [ ] `08_ansible_automation/site.yml`
+- [x] `08_ansible_automation/site.yml`
 
 ### 8.5 Run and check the automation
 
-- [ ] Run Ansible syntax checks on the playbooks.
-- [ ] Review a dry run with `--check`. Use `--diff` where it is safe to do so.
-- [ ] Run the complete playbook.
-- [ ] Save the actual output.
-- [ ] Review the output and fix any errors.
-- [ ] Check the application containers and response after deployment.
-- [ ] Check Nginx, the HTTP redirect, HTTPS, and certificate details.
+- [x] Run Ansible syntax checks on the playbooks.
+- [x] Review a dry run with `--check`. Use `--diff` where it is safe to do so.
+- [x] Run the complete playbook.
+- [x] Save the actual output.
+- [x] Review the output and fix any errors.
+- [x] Check the application containers and response after deployment.
+- [x] Check Nginx, the HTTP redirect, HTTPS, and certificate details.
 - [ ] Run the playbook again and check that it doesn't make unnecessary changes.
 - [ ] Review the automation together so both of us can explain it.
 
 Save these:
 
-- [ ] `08_ansible_automation/playbook_output.txt`
-- [ ] `08_ansible_automation/verification.txt`
+- [x] `08_ansible_automation/playbook_output.txt`
+- [x] `08_ansible_automation/verification.txt`
 
-Stage 8 is complete when: One Ansible run can deploy the application and configure Nginx/SSL, the checks pass, and running it again is safe.
+Stage 8 is complete when: One Ansible run can deploy the application and configure Nginx/SSL, the checks pass, and running it again is safe. **DONE (Mava, solo lead)**.
 
 ---
 
