@@ -1,0 +1,13 @@
+* 28740f4 docs(stage9-10): complete Mava's documentation and delivery files - Rewrite README.md with project overview, prerequisites, deploy steps, env vars, SSL note - Add 09_documentation/deployment_guide.md with 8-step deployment procedure - Add 09_documentation/troubleshooting.md with Docker/SSH/Ansible/Nginx/cert fixes - Add 10_delivery/project_summary.md draft with problems, solutions, lessons, improvements - Add 10_delivery/final_structure.txt with full file listing and required-files checklist - Add 10_delivery/team_contribution.md with Mava's contributions and attribution - Mark Mava's Stage 9-10 checkboxes complete in TASKS.md
+* 7460d3c feat(stage8): automate deployment with Ansible playbooks
+* 7dc750f feat(stage7): add HTTPS with self-signed certificate
+* 54be011 feat(stage6): add Nginx reverse proxy for myapp.local
+* 38ec217 feat(stage5): deploy application to server with Docker Compose
+* e12e621 chore: mark Stages 5-8 complete in TASKS.md
+* e452eaa feat: complete Stages 1-2 and fix Stage 3-4 containerization - Stage 1: provision Ubuntu 22.04 QEMU VM, SSH access, server_info.md + server_connection.txt evidence - Stage 2: install Ansible, inventory, server_setup.yml playbook (packages, UFW, Docker, Nginx, docker group), verification evidence - Stage 3-4 review fixes on Amir's work: clone actual app code (repo was empty), fix compose build contexts, multi-stage Dockerfile + non-root user, .dockerignore, app.py fixes (/healthz, per-request DB connections, autocommit, sync workers), regenerate all evidence files, mark Stage 3-4 complete in TASKS.md
+* a6340bb feat(docker): containerize app with compose
+* 490b5a7 feat(app): choose and inspect multi-service app
+* 14c1e5d feat(ansible): complete stage 1 server setup & stage 2 server preparation
+* bffab76 chore(bootstrap): add Stage 1 server setup and evidence files
+* 83e3730 docs(workflow): add TASKS.md & GIT-WORKFLOW.md
+* 4fa8f5f Bootstrap Commit

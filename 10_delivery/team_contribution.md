@@ -113,12 +113,57 @@ All Stage 1 evidence files reflect Mava's solo provisioning work.
 
 ## Amir's Contributions
 
-*(To be completed by Amir)*
+### Stages 3-4: Choose web app and Containerize (solo lead)
 
-- Stages 3-4: Choose web app and containerize
-- Stage 9.2: Architecture notes
-- Stage 10.1: Git history
-- Stage 10.2: Project summary review
+- **Stage 3:** Chose `https://github.com/nasser-tarek/multi-service-docker-app` — a
+  small multi-service web app (Nginx frontend + Flask backend + PostgreSQL database)
+  with a web interface and application/backend component. Reviewed setup instructions
+  and recent activity to confirm practicality. Agreed on the application and database
+  before starting Docker work. Identified the application's entry point and startup
+  command. Recorded how to run the application outside Docker.
+- **Stage 4:** Containerized the application:
+  - Reviewed existing Dockerfiles (backend/Dockerfile, frontend/dockerfile,
+    reverse_proxy/dockerfile) and root docker-compose.yml from the cloned repo
+  - Created `04_docker/Dockerfile` with multi-stage build (builder stage installs
+    deps, runtime stage copies only packages + app code) and non-root user
+    (`appuser`)
+  - Created `04_docker/docker-compose.yml` with all four services (db, backend,
+    frontend, reverse_proxy), internal `backend_net`, proxy-facing `proxy_net`,
+    health checks, and port mapping (`8080:80` for reverse_proxy)
+  - Created `04_docker/.dockerignore` to exclude caches, secrets, git metadata,
+    and generated files
+  - Built and tested the full stack locally: all images built, all containers
+    healthy, frontend returns HTTP 200, API returns JSON with visit counter,
+    visit counter increments correctly (1→2→3), database persistence verified
+  - Evidence: `04_docker/Dockerfile`, `docker-compose.yml`, `.dockerignore`,
+    `build_log.txt`, `container_status.txt`, `test_results.txt`,
+    `dockerfile_explanation.md`, `compose_explanation.md`, `api-test-result.txt`
+
+### Stage 9: Documentation
+
+- **9.2 Architecture notes (`09_documentation/architecture.md`):** Documented
+  application components (Nginx frontend, Flask backend, PostgreSQL database,
+  Nginx reverse proxy), Docker networks/volumes (backend_net, proxy_net, db_data),
+  server infrastructure (QEMU/KVM Ubuntu 22.04 VM, SSH on port 2222), Nginx reverse
+  proxy configuration, Ansible automation components (site.yml, deploy_app.yml,
+  deploy_nginx.yml, Jinja2 template), and a request flow diagram (client → Nginx →
+  reverse_proxy → backend → database) using Mermaid syntax.
+
+### Stage 10: Delivery
+
+- **10.1 Git history (`10_delivery/git_history.txt`):** Generated `git log
+  --oneline --graph` output showing the full commit history from bootstrap through
+  Stage 9-10 documentation. Push to GitHub skipped per user preference (main stays
+  local-only).
+
+### Attribution Note
+
+Amir's work on Stages 3-4 was reviewed by Mava during Stage 3-4 review, and Mava
+applied review fixes to the containerization work (cloned actual app code when the
+directory was empty, fixed compose build contexts, added multi-stage Dockerfile +
+non-root user + .dockerignore, fixed app.py with /healthz endpoint, per-request DB
+connections, autocommit, sync workers, regenerated all evidence files).
+
 
 ---
 

@@ -593,14 +593,14 @@ Save this:
 
 ### 9.2 Architecture notes
 
-- [ ] Explain the application, database, Docker network/volumes, server, Nginx, and Ansible components.
-- [ ] Show how a request travels from the client through Nginx to the application and database.
-- [ ] Show how Ansible deploys and configures the services.
-- [ ] Add a text-based diagram using ASCII or Mermaid.
+- [x] Explain the application, database, Docker network/volumes, server, Nginx, and Ansible components.
+- [x] Show how a request travels from the client through Nginx to the application and database.
+- [x] Show how Ansible deploys and configures the services.
+- [x] Add a text-based diagram using ASCII or Mermaid.
 
 Save this:
 
-- [ ] `09_documentation/architecture.md`
+- [x] `09_documentation/architecture.md`
 
 ### 9.3 Deployment guide
 
@@ -645,7 +645,7 @@ Owners: Both
 
 Save this:
 
-- [ ] `10_delivery/git_history.txt` — output from `git log --oneline --graph`.
+- [x] `10_delivery/git_history.txt` — output from `git log --oneline --graph`.
 
 ### 10.2 Write the project summary
 
@@ -672,7 +672,7 @@ Save this:
 
 - [x] Describe the final task split.
 - [x] Record Mava's actual contributions.
-- [ ] Record Amir's actual contributions.
+- [x] Record Amir's actual contributions.
 - [x] Mention the challenges each of us faced and how we handled them.
 - [x] Make sure the report reflects what we really did, including any changes from the original plan.
 
