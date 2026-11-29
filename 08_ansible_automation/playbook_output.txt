@@ -1,0 +1,95 @@
+
+PLAY [Deploy multi-service Docker application] *********************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [mava-server]
+
+TASK [Install Docker and Docker Compose] ***************************************
+ok: [mava-server]
+
+TASK [Enable and start Docker service] *****************************************
+ok: [mava-server]
+
+TASK [Add deploy user to docker group] *****************************************
+ok: [mava-server]
+
+TASK [Create deployment directory] *********************************************
+ok: [mava-server]
+
+TASK [Copy application code to server] *****************************************
+changed: [mava-server]
+
+TASK [Copy docker-compose.yml to server] ***************************************
+changed: [mava-server]
+
+TASK [Copy .env.example to server] *********************************************
+ok: [mava-server]
+
+TASK [Create .env file from vault variable] ************************************
+ok: [mava-server]
+
+TASK [Build Docker images] *****************************************************
+changed: [mava-server]
+
+TASK [Stop existing Docker Compose services] ***********************************
+ok: [mava-server]
+
+TASK [Start Docker Compose services] *******************************************
+ok: [mava-server]
+
+TASK [Wait for application to be ready] ****************************************
+ok: [mava-server]
+
+TASK [Check container status] **************************************************
+ok: [mava-server]
+
+TASK [Display container status] ************************************************
+ok: [mava-server] => {
+    "msg": [
+        "                  Name                                Command                       State                          Ports                ",
+        "----------------------------------------------------------------------------------------------------------------------------------------",
+        "multi-service-docker-app_backend_1         python app.py                    Up                                                          ",
+        "multi-service-docker-app_db_1              docker-entrypoint.sh postgres    Up (healthy)            5432/tcp                            ",
+        "multi-service-docker-app_frontend_1        /docker-entrypoint.sh ngin ...   Up (health: starting)   80/tcp                              ",
+        "multi-service-docker-app_reverse_proxy_1   /docker-entrypoint.sh ngin ...   Up (health: starting)   0.0.0.0:8080->80/tcp,:::8080->80/tcp"
+    ]
+}
+
+PLAY [Deploy Nginx reverse proxy with SSL] *************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [mava-server]
+
+TASK [Install Nginx] ***********************************************************
+ok: [mava-server]
+
+TASK [Create SSL certificate directory] ****************************************
+ok: [mava-server]
+
+TASK [Generate self-signed SSL certificate] ************************************
+ok: [mava-server]
+
+TASK [Set restrictive permissions on private key] ******************************
+ok: [mava-server]
+
+TASK [Set restrictive permissions on certificate] ******************************
+ok: [mava-server]
+
+TASK [Deploy Nginx configuration from template] ********************************
+changed: [mava-server]
+
+TASK [Enable site] *************************************************************
+changed: [mava-server]
+
+TASK [Disable default Nginx site] **********************************************
+ok: [mava-server]
+
+TASK [Validate Nginx configuration before reload] ******************************
+ok: [mava-server]
+
+RUNNING HANDLER [Reload Nginx] *************************************************
+changed: [mava-server]
+
+PLAY RECAP *********************************************************************
+mava-server                : ok=26   changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

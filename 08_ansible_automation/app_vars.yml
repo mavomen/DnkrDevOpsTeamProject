@@ -1,0 +1,14 @@
+# Stage 8 — Application variables (no secrets)
+# Secrets like POSTGRES_PASSWORD should be provided via Ansible Vault or --ask-pass
+
+app_name: tarek-multi-service-app
+deploy_user: mava
+deploy_path: /home/{{ deploy_user }}/deploy/multi-service-docker-app
+app_port: 8080
+db_name: mydb
+db_user: appuser
+
+# Source files (on control machine)
+app_source_path: /mnt/hdd/projects/0-shelfs/CodeStorage/06-DevOps_BOOTCAMP/homeworks/team_project/03_project_clone/multi-service-docker-app
+compose_source_path: /mnt/hdd/projects/0-shelfs/CodeStorage/06-DevOps_BOOTCAMP/homeworks/team_project/08_ansible_automation/docker-compose.yml
+env_example_source_path: /mnt/hdd/projects/0-shelfs/CodeStorage/06-DevOps_BOOTCAMP/homeworks/team_project/04_docker/.env.example

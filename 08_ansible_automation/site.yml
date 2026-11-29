@@ -1,0 +1,7 @@
+---
+# Stage 8.4 — Main playbook for full deployment
+- name: Deploy multi-service application with Nginx and SSL
+  import_playbook: deploy_app.yml
+
+- name: Configure Nginx reverse proxy with SSL
+  import_playbook: deploy_nginx.yml

@@ -1,0 +1,133 @@
+---
+# Stage 8.2 — Automate application deployment
+- name: Deploy multi-service Docker application
+  hosts: all
+  become: yes
+  vars_files:
+    - app_vars.yml
+
+  tasks:
+    - name: Install Docker and Docker Compose
+      apt:
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Enable and start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Add deploy user to docker group
+      user:
+        name: "{{ deploy_user }}"
+        groups: docker
+        append: yes
+
+    - name: Create deployment directory
+      file:
+        path: "{{ deploy_path }}"
+        state: directory
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0755"
+
+    - name: Copy application code to server
+      copy:
+        src: "{{ app_source_path }}/"
+        dest: "{{ deploy_path }}/"
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0644"
+
+    - name: Copy docker-compose.yml to server
+      copy:
+        src: "{{ compose_source_path }}"
+        dest: "{{ deploy_path }}/docker-compose.yml"
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0644"
+
+    - name: Copy .env.example to server
+      copy:
+        src: "{{ env_example_source_path }}"
+        dest: "{{ deploy_path }}/.env.example"
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0644"
+
+    - name: Create .env file from vault variable
+      copy:
+        dest: "{{ deploy_path }}/.env"
+        owner: "{{ deploy_user }}"
+        group: "{{ deploy_user }}"
+        mode: "0600"
+        content: |
+          POSTGRES_DB={{ db_name }}
+          POSTGRES_USER={{ db_user }}
+          POSTGRES_PASSWORD={{ db_password | default('changeme') }}
+          APP_PORT={{ app_port }}
+      no_log: true
+
+    - name: Build Docker images
+      become: yes
+      become_user: "{{ deploy_user }}"
+      command: docker-compose build
+      args:
+        chdir: "{{ deploy_path }}"
+      register: compose_build
+      changed_when: "'Successfully built' in compose_build.stdout or 'Built' in compose_build.stdout"
+      failed_when: compose_build.rc != 0
+
+    - name: Stop existing Docker Compose services
+      become: yes
+      become_user: "{{ deploy_user }}"
+      command: docker-compose down -v
+      args:
+        chdir: "{{ deploy_path }}"
+      changed_when: false
+      failed_when: false
+
+    - name: Start Docker Compose services
+      become: yes
+      become_user: "{{ deploy_user }}"
+      command: docker-compose up -d
+      args:
+        chdir: "{{ deploy_path }}"
+      register: compose_up
+      changed_when: "'Creating' in compose_up.stdout or 'Started' in compose_up.stdout or 'already started' in compose_up.stdout"
+      failed_when: compose_up.rc != 0
+
+    - name: Wait for application to be ready
+      uri:
+        url: "http://localhost:{{ app_port }}/api/"
+        method: GET
+        status_code: 200
+        return_content: yes
+      register: app_health
+      retries: 30
+      delay: 5
+      until: app_health.status == 200
+
+    - name: Check container status
+      become: yes
+      become_user: "{{ deploy_user }}"
+      command: docker-compose ps
+      args:
+        chdir: "{{ deploy_path }}"
+      register: compose_status
+      changed_when: false
+
+    - name: Display container status
+      debug:
+        msg: "{{ compose_status.stdout_lines }}"
+
+  handlers:
+    - name: Restart Docker
+      service:
+        name: docker
+        state: restarted

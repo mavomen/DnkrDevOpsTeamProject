@@ -1,0 +1,11 @@
+# Stage 8.3 — Nginx/SSL variables (no secrets)
+ssl_hostname: myapp.local
+ssl_cert_path: /etc/nginx/ssl/myapp.local.crt
+ssl_key_path: /etc/nginx/ssl/myapp.local.key
+ssl_cert_days: 365
+ssl_cert_country: US
+ssl_cert_state: State
+ssl_cert_locality: City
+ssl_cert_organization: Organization
+ssl_cert_common_name: "{{ ssl_hostname }}"
+app_port: 8080

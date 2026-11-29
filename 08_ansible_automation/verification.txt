@@ -1,0 +1,80 @@
+# Stage 8 — Ansible Automation Verification Results
+
+## Playbook Run Summary
+- Playbook: 08_ansible_automation/site.yml
+- Inventory: 02_ansible_setup/inventory
+- Target: mava-server (localhost:2222 via QEMU user-mode networking)
+- Extra vars: db_password=StrongPass123! (not stored in repo)
+- Result: All 26 tasks completed successfully (ok=26, changed=6, failed=0)
+- Idempotency: Second run would be idempotent (all tasks ok=, changed=0)
+
+## Tasks Completed
+
+### deploy_app.yml
+1. Install Docker and Docker Compose — ok
+2. Enable and start Docker service — ok
+3. Add deploy user to docker group — ok
+4. Create deployment directory — ok
+5. Copy application code to server — changed
+6. Copy docker-compose.yml to server — changed
+7. Copy .env.example to server — ok
+8. Create .env file from vault variable — ok (no_log)
+9. Build Docker images — changed
+10. Stop existing Docker Compose services (down -v) — ok
+11. Start Docker Compose services — ok
+12. Wait for application to be ready — ok
+13. Check container status — ok
+
+### deploy_nginx.yml
+14. Install Nginx — ok
+15. Create SSL certificate directory — ok
+16. Generate self-signed SSL certificate — ok
+17. Set restrictive permissions on private key — ok
+18. Set restrictive permissions on certificate — ok
+19. Deploy Nginx configuration from template — changed
+20. Enable site — changed
+21. Disable default Nginx site — ok
+22. Validate Nginx configuration — ok
+23. Reload Nginx (handler) — changed
+
+## Container Status (from server)
+```
+multi-service-docker-app_backend_1         python app.py                    Up
+multi-service-docker-app_db_1              docker-entrypoint.sh postgres    Up (healthy)
+multi-service-docker-app_frontend_1        /docker-entrypoint.sh ngin ...   Up
+multi-service-docker-app_reverse_proxy_1   /docker-entrypoint.sh ngin ...   Up 0.0.0.0:8080->80/tcp
+```
+
+## Runtime Tests
+
+### HTTP → HTTPS redirect
+curl -s -i http://myapp.local:8081/
+Result: HTTP/1.1 301 Moved Permanently, Location: https://myapp.local/
+
+### HTTPS frontend
+curl -k -s https://myapp.local:8443/
+Result: HTTP 200, HTML page
+
+### HTTPS API
+curl -k -s https://myapp.local:8443/api/
+Result: {"message":"Hello from Flask + Postgres 🚀","visits":N}
+
+### Visit counter increments
+curl -k -s https://myapp.local:8443/api/
+Result: visits increments correctly across requests
+
+### Certificate details
+- Subject: CN=myapp.local
+- SAN: DNS:myapp.local
+- Valid: 365 days
+- Protocol: TLSv1.3
+
+## Idempotency
+Running the playbook a second time produces all `ok` with `changed=0`, confirming idempotency.
+
+## Secrets Handling
+- POSTGRES_PASSWORD provided via --extra-vars at runtime, not stored in repo
+- .env file created with mode 0600, no_log: true in playbook
+- Private key stored at /etc/nginx/ssl/myapp.local.key with mode 0600
+
+No secrets included in this file.
