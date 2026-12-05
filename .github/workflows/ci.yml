@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-config:
+    name: Lint and validate configs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install ansible-lint and yamllint
+        run: pip install ansible-lint yamllint
+
+      - name: Validate docker-compose.yml (04_docker)
+        run: docker compose -f 04_docker/docker-compose.yml config
+
+      - name: Validate docker-compose.yml (08_ansible_automation)
+        run: docker compose -f 08_ansible_automation/docker-compose.yml config
+
+      - name: Lint Ansible playbooks
+        run: ansible-lint 08_ansible_automation/
+
+      - name: Lint YAML files
+        run: yamllint .github/workflows/ci.yml 08_ansible_automation/ 04_docker/docker-compose.yml 08_ansible_automation/docker-compose.yml
+
+  build-and-test:
+    name: Build images and run stack tests
+    needs: lint-config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Create throwaway CI environment file
+        run: |
+          cp 04_docker/.env.example 04_docker/.env
+          sed -i 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci_test_password/' 04_docker/.env
+
+      - name: Build Docker images
+        run: docker compose -f 04_docker/docker-compose.yml --env-file 04_docker/.env build
+
+      - name: Start Docker Compose stack
+        run: docker compose -f 04_docker/docker-compose.yml --env-file 04_docker/.env up -d
+
+      - name: Wait for application to become ready
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/api/healthz >/dev/null 2>&1; then
+              echo "Application is ready"
+              exit 0
+            fi
+            echo "Waiting for application... (attempt $i/30)"
+            sleep 5
+          done
+          echo "Application did not become ready" >&2
+          exit 1
+
+      - name: Test frontend endpoint
+        run: curl -i http://localhost:8080/
+
+      - name: Test API endpoint
+        run: curl -i http://localhost:8080/api/
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose -f 04_docker/docker-compose.yml --env-file 04_docker/.env logs --tail=100
+
+      - name: Stop Docker Compose stack
+        if: always()
+        run: docker compose -f 04_docker/docker-compose.yml --env-file 04_docker/.env down
+
+  secrets-scan:
+    name: Scan for committed secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install trufflehog
+        run: pip install trufflehog
+
+      - name: Run trufflehog filesystem scan
+        run: trufflehog filesystem . --fail
